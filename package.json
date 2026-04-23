@@ -1,0 +1,24 @@
+{
+  "name": "cpp-martus-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Martus budgeting/reporting API (prod5.martus.app). Read-only wrapper. One codebase, two registrations (martus-cpp + martus-ann) via env var.",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "generate:types": "tsx src/scripts/generate-types.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

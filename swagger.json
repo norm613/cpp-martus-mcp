@@ -1,0 +1,1463 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "MartusAPI",
+    "description": "This is all you need to know about the Martus API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://prod5.martus.app/api"
+    }
+  ],
+  "paths": {
+    "/Dimensions.Items": {
+      "get": {
+        "tags": [
+          "Dimensions"
+        ],
+        "summary": "",
+        "description": "<p>This returns a list of all values in a given dimension (e.g. Central Office, Sales).</p>\n",
+        "operationId": "DimensionsItems",
+        "parameters": [
+          {
+            "name": "DimensionId",
+            "in": "query",
+            "description": "DimensionId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The ID of the dimension."
+                          },
+                          "DimensionId": {
+                            "type": "integer",
+                            "description": "The unique identifier of the dimension value."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the dimension value."
+                          },
+                          "Num": {
+                            "type": "string",
+                            "description": "The number (identifier) of the dimension value. May be blank."
+                          },
+                          "ExternalId": {
+                            "type": "string",
+                            "description": "The external ID for the dimension value (based on the accounting system integration)."
+                          },
+                          "ParentId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID of the parent dimension value."
+                          },
+                          "ParentName": {
+                            "type": "string",
+                            "description": "The name of the parent dimension value."
+                          },
+                          "Exclude": {
+                            "type": "boolean",
+                            "description": "Set to true if this dimension value is considered \"excluded\". "
+                          },
+                          "Inactive": {
+                            "type": "boolean",
+                            "description": "Set to true if this dimension value is inactive."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.Worksheets": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>The budget worksheet identifies a budget area. Each worksheet is defined by a unique combination of sheet dimensions and the Id of the budget to which it belongs.</p>\n",
+        "operationId": "BudgetsWorksheets",
+        "parameters": [
+          {
+            "name": "BudgetId",
+            "in": "query",
+            "description": "BudgetId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "BudgetId": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "SheetDim1": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the first sheet dimension value for this budget."
+                          },
+                          "SheetDim2": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the second sheet dimension value for this budget."
+                          },
+                          "SheetDim3": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the third sheet dimension value for this budget."
+                          },
+                          "SheetDim4": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the fourth sheet dimension value for this budget."
+                          },
+                          "SheetDim5": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the fifth sheet dimension value for this budget."
+                          },
+                          "GainLossTarget": {
+                            "type": [
+                              "null",
+                              "number"
+                            ],
+                            "description": "The target value for this worksheet."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.Spws": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>Special Purpose Worksheets (called SPWs) are used to build budget drivers and models and record budget details that are summarized and posted to budget worksheets. There are three kinds of SPWs:  templates, globals, and worksheet-specific SPWs.   SPWs are identified by budget ID, template ID or global name, and worksheet name.</p>\n",
+        "operationId": "BudgetsSpws",
+        "parameters": [
+          {
+            "name": "BudgetId",
+            "in": "query",
+            "description": "BudgetId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this SPW."
+                          },
+                          "BudgetId": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the SPW."
+                          },
+                          "Type": {
+                            "type": "string",
+                            "description": "The type of the SPW. Global, Worksheet, or Template."
+                          },
+                          "Code": {
+                            "type": "string",
+                            "description": "The template code, if this is a template SPW (SPWT)."
+                          },
+                          "WorksheetId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the worksheet with which the SPW is associated, for WSPWs."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Accounts.Categories": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "",
+        "description": "<p>Martus allows users to define account categories to group general ledger accounts. An account category may have either statistics accounts or non-statistics accounts, but not both. Accounts are not required to have an account category.</p>\n",
+        "operationId": "AccountsCategories",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this account category."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the account category."
+                          },
+                          "ParentId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID of the parent for this account category."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.List": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>Returns a list of all budgets for a given fiscal year. In Martus, each year's actuals are stored as a budget with the Actuals flag set to true.</p>\n",
+        "operationId": "BudgetsList",
+        "parameters": [
+          {
+            "name": "Year",
+            "in": "query",
+            "description": "<p>Only return budgets for this fiscal year</p>\n",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "Year": {
+                            "type": "integer",
+                            "description": "The fiscal year for this budget."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the budget."
+                          },
+                          "Actuals": {
+                            "type": "boolean",
+                            "description": "Set to true if this budget contains actuals for this fiscal year."
+                          },
+                          "PlannerDefault": {
+                            "type": "boolean",
+                            "description": "Set to true if this budget is the default Planner budget for this fiscal year."
+                          },
+                          "DashboardDefault": {
+                            "type": "boolean",
+                            "description": "Set to true if this budget is the default Dashboard budget for this fiscal year."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Accounts.List": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "",
+        "description": "<p>Returns a paged list of general ledger accounts.</p>\n",
+        "operationId": "AccountsList",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this account."
+                          },
+                          "Num": {
+                            "type": "string",
+                            "description": "The account number."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The account name."
+                          },
+                          "ExternalId": {
+                            "type": "string",
+                            "description": "The external ID for the account (based on the accounting system integration)."
+                          },
+                          "AccountType": {
+                            "type": "string",
+                            "description": "The account type (Income, Expense, etc.)"
+                          },
+                          "AccountSubType": {
+                            "type": "string",
+                            "description": "COGS if this is a Cost of Goods Sold account, blank if not."
+                          },
+                          "AccountCategory": {
+                            "type": "string",
+                            "description": "The name of the account category."
+                          },
+                          "Inactive": {
+                            "type": "boolean",
+                            "description": "Set to true if this account is inactive."
+                          },
+                          "Restricted": {
+                            "type": "boolean",
+                            "description": "Set to true if this account is considered \"restricted\"."
+                          },
+                          "Exclude": {
+                            "type": "boolean",
+                            "description": "Set to true if this account is considered \"excluded\"."
+                          },
+                          "Donation": {
+                            "type": "boolean",
+                            "description": "Set to true if this account is considered a donation account."
+                          },
+                          "LimitDrilldown": {
+                            "type": "boolean",
+                            "description": "Set to true if drilldown is limited for this account."
+                          },
+                          "InvertValues": {
+                            "type": "boolean",
+                            "description": "Set to true if the budget upload to Sage Intacct should reverse the sign on the amount before upload."
+                          },
+                          "CategoryId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID of the account category to which this account is assigned."
+                          },
+                          "AssociatedDimensionId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID of the dimension to which this account is assigned (QB, FinEdgeNxt and File-based integrations)."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.WorksheetLines": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>Each worksheet line contains the budget amounts and notes for every month in the fiscal year for a unique combination of GL account and line dimension values.</p>\n",
+        "operationId": "BudgetsWorksheetLines",
+        "parameters": [
+          {
+            "name": "BudgetId",
+            "in": "query",
+            "description": "BudgetId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "WorksheetId",
+            "in": "query",
+            "description": "WorksheetId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "WorksheetId": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget worksheet."
+                          },
+                          "AccountId": {
+                            "type": "integer",
+                            "description": "The account ID for this worksheet line."
+                          },
+                          "LineDim1": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the first line dimension, if the line is associated with a line dimension."
+                          },
+                          "LineDim2": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the first line dimension, if the line is associated with a line dimension."
+                          },
+                          "LineDim3": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the first line dimension, if the line is associated with a line dimension."
+                          },
+                          "Datas": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "Month": {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                "Value": {
+                                  "type": "number"
+                                },
+                                "Note": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "description": "Month - The month in the fiscal year.\nValue - The budget amount. Revenue and expense values are positive. Contra revenue and expense are negative.\nNote - The note for this budget month."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Accounts.ReportingGroups": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "",
+        "description": "<p>Martus reporting groups can be set up to define combinations of accounts and dimensions. Then, reporting groups can be used within a global SPW (GSPW) to calculate budget amounts based on the amounts currently budgeted for those combinations of accounts and dimensions. Reporting groups can also be used within the ReportBuilder to filter to a subset of actual and/or budget data within Martus.</p>\n",
+        "operationId": "AccountsReportingGroups",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this reporting group."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of this reporting group."
+                          },
+                          "IsStats": {
+                            "type": "boolean",
+                            "description": "Set to true if the reporting group contains statistics accounts and false if not. A reporting group may contain statistics accounts OR income/expense accounts, but not both."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.Data": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>All data for a budget (limited to 1000 records in API playground)</p>\n",
+        "operationId": "BudgetsData",
+        "parameters": [
+          {
+            "name": "BudgetId",
+            "in": "query",
+            "description": "BudgetId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "WorksheetId",
+            "in": "query",
+            "description": "WorksheetId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DataId": {
+                        "type": "integer"
+                      },
+                      "BudgetId": {
+                        "type": "integer",
+                        "description": "The unique identifier for this budget."
+                      },
+                      "BudgetName": {
+                        "type": "string",
+                        "description": "The name of the budget."
+                      },
+                      "WorksheetId": {
+                        "type": "integer",
+                        "description": "The unique identifier for this budget worksheet."
+                      },
+                      "WorksheetLineId": {
+                        "type": "integer",
+                        "description": "The specific line in the worksheet."
+                      },
+                      "SheetDim1": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the first sheet dimension value for this budget item."
+                      },
+                      "SheetDimName1": {
+                        "type": "string",
+                        "description": "The name of the first sheet dimension for this budget item."
+                      },
+                      "SheetDim2": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the second sheet dimension value for this budget item."
+                      },
+                      "SheetDimName2": {
+                        "type": "string",
+                        "description": "The name of the second sheet dimension for this budget item."
+                      },
+                      "SheetDim3": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the third sheet dimension value for this budget item."
+                      },
+                      "SheetDimName3": {
+                        "type": "string",
+                        "description": "The name of the third sheet dimension for this budget item."
+                      },
+                      "SheetDim4": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the fourth sheet dimension value for this budget item."
+                      },
+                      "SheetDimName4": {
+                        "type": "string",
+                        "description": "The name of the fourth sheet dimension for this budget item."
+                      },
+                      "SheetDim5": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the fifth sheet dimension value for this budget item."
+                      },
+                      "SheetDimName5": {
+                        "type": "string",
+                        "description": "The name of the fifth sheet dimension for this budget item."
+                      },
+                      "AccountId": {
+                        "type": "integer",
+                        "description": "The unique identifier for the GL or statistical account account."
+                      },
+                      "AccountName": {
+                        "type": "string",
+                        "description": "The name of the account."
+                      },
+                      "AccountType": {
+                        "type": "string",
+                        "description": "The account type (Income, Expense, etc.)"
+                      },
+                      "AccountSubType": {
+                        "type": "string",
+                        "description": "COGS if this is a Cost of Goods Sold account, blank if not."
+                      },
+                      "AccountCategoryId": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The unique identifier for the account category."
+                      },
+                      "AccountCategoryName": {
+                        "type": "string",
+                        "description": "The name of the account category. "
+                      },
+                      "LineDim1": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the first line dimension value for this budget item."
+                      },
+                      "LineDimName1": {
+                        "type": "string",
+                        "description": "The name of the first line dimension for this budget item."
+                      },
+                      "LineDim2": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the second line dimension value for this budget item."
+                      },
+                      "LineDimName2": {
+                        "type": "string",
+                        "description": "The name of the second line dimension for this budget item."
+                      },
+                      "LineDim3": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "The ID for the third line dimension value for this budget item."
+                      },
+                      "LineDimName3": {
+                        "type": "string",
+                        "description": "The name of the third line dimension for this budget item."
+                      },
+                      "Month": {
+                        "type": "string",
+                        "description": "The number of the month in the fiscal year.",
+                        "format": "date-time"
+                      },
+                      "Value": {
+                        "type": "number",
+                        "description": "The budget amount."
+                      },
+                      "Note": {
+                        "type": "string",
+                        "description": "The note text for this budget item."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Dimensions.List": {
+      "get": {
+        "tags": [
+          "Dimensions"
+        ],
+        "summary": "",
+        "description": "<p>Returns a paged list of all dimensions configured in Martus (e.g. Location, Department, Class, Project).</p>\n",
+        "operationId": "DimensionsList",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The ID of the dimension."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the dimension."
+                          },
+                          "Entity": {
+                            "type": "string",
+                            "description": "The entity of the dimension (i.e., Location, Class, Project, etc.)."
+                          },
+                          "Type": {
+                            "type": "string",
+                            "description": "Sheet or Line."
+                          },
+                          "Ordinal": {
+                            "type": "integer",
+                            "description": "Sequence number of this dimension."
+                          },
+                          "IsBudgetable": {
+                            "type": "boolean",
+                            "description": "Set to true if the dimension is budgetable, false if non-budgetable."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    },
+    "/Budgets.SpwLines": {
+      "get": {
+        "tags": [
+          "Budgets & Actuals"
+        ],
+        "summary": "",
+        "description": "<p>SPW lines hold the values of the SPW. Some SPW lines post to the budget. Other SPW lines do not post to the budget and will have a null value for AccountId. These lines are used as the basis for calculating other SPW lines.</p>\n",
+        "operationId": "BudgetsSpwLines",
+        "parameters": [
+          {
+            "name": "BudgetId",
+            "in": "query",
+            "description": "BudgetId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "SpwId",
+            "in": "query",
+            "description": "SpwId",
+            "schema": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "<p>Which page of records to return (1000 per page)</p>\n",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "TotalItems": {
+                      "type": "integer"
+                    },
+                    "CurrentPage": {
+                      "type": "integer"
+                    },
+                    "PageSize": {
+                      "type": "integer"
+                    },
+                    "TotalPages": {
+                      "type": "integer"
+                    },
+                    "Items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Id": {
+                            "type": "integer",
+                            "description": "The unique identifier for this budget."
+                          },
+                          "SpwId": {
+                            "type": "integer",
+                            "description": "The unique identifier for this SPW."
+                          },
+                          "Name": {
+                            "type": "string",
+                            "description": "The name of the SPW."
+                          },
+                          "Type": {
+                            "type": "string",
+                            "description": "The type of the SPW. Global, Worksheet, or Template."
+                          },
+                          "WorksheetId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the worksheet with which the SPW is associated, for WSPWs."
+                          },
+                          "SourceTemplateId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the relevant template, if this SPW line is based on a template."
+                          },
+                          "ReportingGroupId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The Reporting Group ID, if this SPW line contains values defined by a reporting group."
+                          },
+                          "Formula": {
+                            "type": "string",
+                            "description": "The formula for this line, if it is a Formula line."
+                          },
+                          "AccountId": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The account ID, if this line is posted to a budget line."
+                          },
+                          "LineDim1": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the first line dimension, if the line is associated with a line dimension."
+                          },
+                          "LineDim2": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the second line dimension, if the line is associated with a line dimension."
+                          },
+                          "LineDim3": {
+                            "type": [
+                              "null",
+                              "integer"
+                            ],
+                            "description": "The ID for the value for the third line dimension, if the line is associated with a line dimension."
+                          },
+                          "Month1": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month2": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month3": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month4": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month5": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month6": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month7": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month8": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month9": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month10": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month11": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Month12": {
+                            "type": "number",
+                            "description": "The value for this month of the fiscal year."
+                          },
+                          "Note1": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note2": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note3": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note4": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note5": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note6": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note7": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note8": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note9": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note10": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note11": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          },
+                          "Note12": {
+                            "type": "string",
+                            "description": "The note associated with this month of the fiscal year."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": { }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiToken": [ ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiToken": {
+        "type": "apiKey",
+        "name": "Token",
+        "in": "header"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Dimensions",
+      "description": ""
+    },
+    {
+      "name": "Budgets & Actuals",
+      "description": ""
+    },
+    {
+      "name": "Accounts",
+      "description": ""
+    }
+  ]
+}
