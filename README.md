@@ -31,9 +31,11 @@ npm run build
 
 Copy `.env.example` to `.env` and set your tokens. Each tenant needs its own value — use `.env.cpp` / `.env.ann` convention (both gitignored), or keep the tokens out of any file entirely and inject them via the MCP registration's `env` block (preferred — see below).
 
+> **Note — shared-token model at CPP.** A single pair of Martus tokens (one CPP tenant, one ANN tenant) is shared across every CPP user who deploys this MCP (Fr. Norman, Steph, Ann, etc.). Unlike cpp-espace-mcp (per-user keys; eSpace audits by key) and MS365 (per-user OAuth), Martus uses a shared-token model at CPP. New users receive the existing tokens from Fr. Norman directly — do not generate per-user tokens.
+
 ```ini
 # .env (gitignored)
-MARTUS_API_TOKEN=<your token — get from Martus web UI > Setup > API>
+MARTUS_API_TOKEN=<shared token — from Fr. Norman>
 MARTUS_TENANT_LABEL=martus-cpp
 ```
 
